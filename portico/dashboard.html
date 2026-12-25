@@ -17,11 +17,11 @@
     --surface: #16161a;
     --surface2: #1d1d22;
     --surface3: #26262c;
-    --border: rgba(255,255,255,0.06);
+    --border: rgba(255,255,255,0.08);
     --border2: rgba(255,255,255,0.12);
     --text: #f4f4f6;
     --text2: #b4b4be;
-    --muted: #6e6e78;
+    --muted: #9696a2;
     --green: #5dcaa5; --green-bg: rgba(93,202,165,0.12);
     --red: #f07b7b; --red-bg: rgba(240,123,123,0.12);
     --blue: #7fa9ec; --blue-bg: rgba(127,169,236,0.12);
@@ -39,23 +39,26 @@
   @keyframes fade { from { opacity: 0 } to { opacity: 1 } }
 
   /* Header */
-  header { padding: max(16px, env(safe-area-inset-top)) 16px 8px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; background: var(--bg); z-index: 50; }
-  .logo-block .logo-eyebrow { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
-  .logo-block .logo-name { font-size: 18px; font-weight: 500; margin-top: 2px; }
-  .live-pill { display: flex; align-items: center; gap: 6px; padding: 5px 10px; background: var(--green-bg); border-radius: 20px; font-size: 11px; color: var(--green); font-weight: 500; cursor: pointer; border: none; }
+  header { padding: max(16px, env(safe-area-inset-top)) max(16px, calc((100% - 1208px) / 2)) 10px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; background: var(--bg); z-index: 50; }
+  .logo-block .logo-name { font-size: 24px; font-weight: 600; line-height: 1.2; }
+  .live-pill { display: flex; align-items: center; gap: 6px; padding: 5px 10px; background: var(--green-bg); border-radius: 20px; font-size: 13px; color: var(--green); font-weight: 500; cursor: pointer; border: none; }
   .live-pill.warn { background: var(--amber-bg); color: var(--amber); }
   .live-pill.err { background: var(--red-bg); color: var(--red); }
-  .live-pill .dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; animation: pulse 2s infinite; }
+  .live-pill .dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+  .live-pill.warn .dot { animation: pulse 1s infinite; }
+  .live-pill { position: relative; }
+  .live-pill::after { content: ""; position: absolute; inset: -9px 0; }
 
   /* Layout */
-  .content { padding: 0 14px 100px; }
-  .section-title { font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin: 16px 4px 8px; display: flex; justify-content: space-between; align-items: center; }
-  .section-title .action { font-size: 12px; font-weight: 500; color: var(--blue); text-transform: none; letter-spacing: 0; background: none; border: none; }
+  .content { padding: 0 16px 100px; max-width: 1240px; margin: 0 auto; }
+  .section-title { font-size: 16px; font-weight: 600; color: var(--text); margin: 24px 2px 10px; display: flex; justify-content: space-between; align-items: center; }
+  .section-title h2 { font: inherit; }
+  .section-title .action { font-size: 13px; font-weight: 500; color: var(--blue); text-transform: none; letter-spacing: 0; background: none; border: none; }
 
   /* Stats grid */
-  .stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin: 8px 0; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin: 8px 0; }
   .stat { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-sm); padding: 12px; }
-  .stat-label { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+  .stat-label { font-size: 13px; color: var(--muted); }
   .stat-value { display: flex; align-items: baseline; gap: 4px; margin-top: 4px; }
   .stat-num { font-size: 22px; font-weight: 500; }
   .stat-sub { font-size: 12px; color: var(--text2); }
@@ -63,94 +66,54 @@
   .stat-num.amber { color: var(--amber); }
   .stat-num.red { color: var(--red); }
 
-  /* Today's activity */
-  .today-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-sm); padding: 4px 12px; }
-  .today-row { display: flex; align-items: center; gap: 10px; padding: 8px 0; }
-  .today-row + .today-row { border-top: 1px solid var(--border); }
-  .today-ico { width: 30px; height: 30px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; }
-  .today-ico.in { background: var(--green-bg); color: var(--green); }
-  .today-ico.out { background: var(--amber-bg); color: var(--amber); }
-  .today-text { flex: 1; min-width: 0; }
-  .today-name { font-size: 13px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .today-meta { font-size: 11px; color: var(--muted); margin-top: 1px; }
-
-  /* Device card */
-  .device-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); margin-bottom: 8px; overflow: hidden; }
-  .device-card.open { border-color: var(--border2); }
-  .device-header { padding: 12px 14px; display: flex; align-items: center; gap: 12px; cursor: pointer; user-select: none; }
-  .device-icon { width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 18px; }
-  .device-icon.door { background: var(--blue-bg); color: var(--blue); }
-  .device-icon.room { background: var(--purple-bg); color: var(--purple); }
-  .device-text { flex: 1; min-width: 0; }
-  .device-name { font-size: 14px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .device-meta { font-size: 11px; color: var(--muted); margin-top: 2px; display: flex; gap: 8px; flex-wrap: wrap; }
-  .device-meta .warn { color: var(--amber); }
-  .device-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
-  .battery-pct { font-size: 11px; display: flex; align-items: center; gap: 3px; color: var(--muted); }
-  .battery-pct.green { color: var(--green); }
-  .battery-pct.amber { color: var(--amber); }
-  .battery-pct.red { color: var(--red); }
-  .lock-btn { padding: 5px 10px; border-radius: 8px; background: var(--surface3); border: 1px solid var(--border2); color: var(--text2); font-size: 11px; font-weight: 500; display: flex; align-items: center; gap: 4px; }
-  .lock-btn.locked { background: var(--green-bg); border-color: rgba(93,202,165,0.3); color: var(--green); }
-  .lock-btn.unlocked { background: var(--amber-bg); border-color: rgba(239,176,112,0.3); color: var(--amber); }
+  .lock-btn { padding: 0 14px; min-width: 104px; justify-content: center; border-radius: 10px; background: var(--surface3); border: none; color: var(--text); font-size: 13px; font-weight: 500; display: inline-flex; align-items: center; gap: 6px; }
+  .lock-btn.unlocked { background: var(--amber-bg); color: var(--amber); }
+  .lock-btn.ask { background: var(--amber); color: var(--bg); font-weight: 600; }
+  .lock-btn:disabled { opacity: 0.6; }
   .chev { font-size: 12px; color: var(--muted); transition: transform 0.2s; }
   .chev.open { transform: rotate(180deg); }
-
-  .device-body { border-top: 1px solid var(--border); background: var(--bg); display: none; }
-  .device-body.open { display: block; animation: fade 0.15s; }
 
   /* Filter chips */
   .filter-row { display: flex; gap: 4px; padding: 10px 12px 6px; overflow-x: auto; scrollbar-width: none; }
   .filter-row::-webkit-scrollbar { display: none; }
-  .filter-chip { padding: 4px 10px; border-radius: 14px; font-size: 11px; white-space: nowrap; border: 1px solid var(--border); background: transparent; color: var(--text2); }
+  .filter-chip { padding: 7px 12px; border-radius: 16px; font-size: 13px; white-space: nowrap; border: 1px solid var(--border); background: transparent; color: var(--text2); }
   .filter-chip.active { background: var(--text); color: var(--bg); border-color: var(--text); font-weight: 500; }
 
   /* Code items */
-  .codes-list { padding: 4px 8px 8px; }
-  .code-item { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-sm); padding: 10px 12px; margin-bottom: 4px; display: flex; align-items: center; gap: 8px; }
-  .code-item:last-child { margin-bottom: 0; }
-  .code-item.auto { border-left: 2.5px solid var(--blue); }
-  .code-item.whole { border-left: 2.5px solid var(--purple); }
-  .code-item.perm { border-left: 2.5px solid var(--muted); }
+  .code-item { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-sm); padding: 10px 12px; display: flex; align-items: center; gap: 8px; }
   .code-item.unmanaged { background: var(--amber-bg); border-color: rgba(239,176,112,0.3); }
   .code-item.expired { opacity: 0.45; }
   .code-left { flex: 1; min-width: 0; }
-  .code-name-row { display: flex; align-items: center; gap: 6px; }
-  .code-tag { font-size: 9px; padding: 1px 5px; border-radius: 3px; font-weight: 500; letter-spacing: 0.05em; flex-shrink: 0; }
+  .code-tag { font-size: 12px; padding: 1px 5px; border-radius: 3px; font-weight: 500; letter-spacing: 0.05em; flex-shrink: 0; }
   .code-tag.s { background: var(--blue-bg); color: var(--blue); }
   .code-tag.h { background: var(--purple-bg); color: var(--purple); }
   .code-tag.p { background: var(--surface3); color: var(--muted); }
   .code-tag.u { background: var(--amber-bg); color: var(--amber); }
-  .code-name { font-size: 13px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .code-meta { font-size: 11px; color: var(--muted); margin-top: 3px; }
-  .code-pin { font-family: 'SF Mono', ui-monospace, monospace; font-size: 13px; font-weight: 500; color: var(--amber); background: var(--amber-bg); padding: 3px 8px; border-radius: 6px; flex-shrink: 0; border: none; cursor: pointer; }
-  .code-pin:active { background: var(--amber); color: var(--bg); }
-  .code-pin.perm { color: var(--muted); background: var(--surface3); }
-  .code-btn { width: 26px; height: 26px; border-radius: 6px; background: transparent; border: none; color: var(--muted); display: flex; align-items: center; justify-content: center; font-size: 13px; flex-shrink: 0; }
+  .code-name { font-size: 15px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .code-meta { font-size: 12px; color: var(--muted); margin-top: 3px; }
+  .code-pin { font-family: 'SF Mono', ui-monospace, monospace; font-size: 14px; font-weight: 500; color: var(--text); background: var(--surface3); padding: 0 10px; min-width: 62px; height: 44px; border-radius: 8px; flex-shrink: 0; border: none; cursor: pointer; }
+  .code-btn { width: 40px; height: 44px; border-radius: 8px; background: transparent; border: none; color: var(--text2); display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0; }
   .code-btn:hover { background: var(--surface3); color: var(--text); }
   .code-btn.del:hover { background: var(--red-bg); color: var(--red); }
-  .code-actions { display: flex; gap: 2px; flex-shrink: 0; }
-  .convert-btn { padding: 4px 10px; background: var(--amber); color: var(--bg); border: none; border-radius: 6px; font-size: 11px; font-weight: 500; }
+  .code-actions { display: flex; gap: 0; flex-shrink: 0; }
+  .convert-btn { padding: 0 12px; height: 36px; background: var(--amber); color: var(--bg); border: none; border-radius: 6px; font-size: 12px; font-weight: 500; }
   .empty-codes { padding: 24px 16px; text-align: center; color: var(--muted); font-size: 13px; }
 
-  /* Bottom action bar in device body */
-  .device-actions-bar { display: flex; gap: 6px; padding: 4px 8px 10px; }
-  .device-actions-bar .btn { flex: 1; }
-  .add-code-btn { display: flex; align-items: center; justify-content: center; gap: 5px; padding: 9px; background: var(--text); color: var(--bg); border: none; border-radius: 8px; font-size: 12px; font-weight: 500; }
+  .add-code-btn { display: flex; align-items: center; justify-content: center; gap: 5px; padding: 0 12px; min-height: 44px; background: var(--text); color: var(--bg); border: none; border-radius: 10px; font-size: 14px; font-weight: 500; }
   .actions-row { display: flex; flex-wrap: wrap; gap: 8px; }
   .actions-row .add-code-btn { flex: 1; min-width: 120px; }
   .actions-row .btn-neutral { background: var(--surface3); color: var(--text); }
   .actions-row .btn-danger { background: var(--red-bg); color: var(--red); }
-  .sync-note { font-size: 11px; color: var(--amber); padding: 8px 0; text-align: center; }
+  .sync-note { font-size: 12px; color: var(--amber); padding: 8px 0; text-align: center; }
   .shift-current { padding: 10px 12px; background: var(--surface2); border-radius: 8px; font-size: 14px; color: var(--text); }
   .shift-presets { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
   .shift-preset { height: 44px; background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; color: var(--text); font-size: 15px; font-weight: 600; cursor: pointer; }
-  .shift-preset:hover { background: var(--blue-dim); border-color: var(--blue); color: var(--blue); }
+  .shift-preset:hover { background: var(--blue-bg); border-color: var(--blue); color: var(--blue); }
 
   /* Bottom nav */
   .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: rgba(22,22,26,0.92); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-top: 1px solid var(--border); display: flex; padding: 6px 0 max(8px, env(safe-area-inset-bottom)); z-index: 40; }
-  .nav-item { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px; color: var(--muted); font-size: 10px; border: none; background: none; }
-  .nav-item.active { color: var(--blue); }
+  .nav-item { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px; color: var(--muted); font-size: 12px; border: none; background: none; }
+  .nav-item.active { color: var(--text); }
   .nav-icon { font-size: 20px; }
 
   /* Bottom sheet */
@@ -161,9 +124,9 @@
   .sheet-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
   .sheet-title { font-size: 16px; font-weight: 500; }
   .sheet-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
-  .sheet-close { width: 28px; height: 28px; background: var(--surface2); border: none; border-radius: 8px; color: var(--text2); display: flex; align-items: center; justify-content: center; }
+  .sheet-close { width: 44px; height: 44px; flex-shrink: 0; background: var(--surface2); border: none; border-radius: 8px; color: var(--text2); display: flex; align-items: center; justify-content: center; }
   .field { margin-bottom: 12px; }
-  .field-label { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; display: block; margin-bottom: 6px; }
+  .field-label { font-size: 13px; color: var(--muted); display: block; margin-bottom: 6px; }
   .field input[type=text],
   .field input[type=datetime-local] { width: 100%; height: 40px; padding: 0 12px; background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; color: var(--text); font-size: 14px; }
   .field input:focus { outline: none; border-color: var(--blue); }
@@ -178,7 +141,7 @@
   .dates-row { display: flex; gap: 8px; }
   .dates-row > input { flex: 1; }
   .sheet-actions { display: flex; gap: 8px; margin-top: 18px; }
-  .sheet-actions .btn { height: 44px; border-radius: 10px; font-size: 14px; font-weight: 500; display: flex; align-items: center; justify-content: center; gap: 6px; border: none; }
+  .sheet-actions button { height: 44px; border-radius: 10px; font-size: 14px; font-weight: 500; display: flex; align-items: center; justify-content: center; gap: 6px; border: none; }
   .sheet-actions .cancel { flex: 1; background: var(--surface2); border: 1px solid var(--border); color: var(--text2); }
   .sheet-actions .confirm { flex: 2; background: var(--text); color: var(--bg); }
   .sheet-actions .confirm:disabled { opacity: 0.4; }
@@ -194,7 +157,7 @@
   .spinner { width: 28px; height: 28px; border: 2.5px solid var(--border2); border-top-color: var(--blue); border-radius: 50%; animation: spin 0.8s linear infinite; margin: 0 auto 14px; }
 
   /* Log panel */
-  .log-panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-sm); padding: 12px; font-family: 'SF Mono', ui-monospace, monospace; font-size: 11px; max-height: 60vh; overflow-y: auto; }
+  .log-panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-sm); padding: 12px; font-family: 'SF Mono', ui-monospace, monospace; font-size: 12px; max-height: 60vh; overflow-y: auto; }
   .log-line { padding: 4px 0; border-bottom: 1px solid var(--border); color: var(--muted); line-height: 1.5; }
   .log-line:last-child { border-bottom: none; }
   .log-line.success { color: var(--green); }
@@ -205,39 +168,91 @@
   /* Sync tab */
   .info-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-sm); padding: 12px 14px; margin-bottom: 8px; }
   .legend-row { display: flex; align-items: center; gap: 8px; padding: 6px 0; font-size: 13px; }
-  .upcoming-row { display: flex; justify-content: space-between; padding: 8px 0; font-size: 13px; }
+  .upcoming-row { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; font-size: 15px; }
   .upcoming-row + .upcoming-row { border-top: 1px solid var(--border); }
 
-  /* Next-up hero */
-  .next-up { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 4px 0 10px; }
-  .nup-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); padding: 14px 12px; min-height: 110px; }
-  .nup-card.arr { border-top: 2.5px solid var(--green); }
-  .nup-card.dep { border-top: 2.5px solid var(--amber); }
-  .nup-label { font-size: 9px; text-transform: uppercase; letter-spacing: 0.1em; font-weight: 600; margin-bottom: 8px; display: flex; align-items: center; gap: 4px; }
-  .nup-name { font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: 1px; }
-  .nup-room { font-size: 10px; color: var(--muted); margin-bottom: 8px; }
-  .nup-countdown { font-size: 22px; font-weight: 600; font-variant-numeric: tabular-nums; line-height: 1; }
-  .nup-time { font-size: 10px; color: var(--muted); margin-top: 4px; }
-  /* Occupancy pills */
-  .occ-strip { display: flex; gap: 5px; margin: 10px 0 4px; flex-wrap: wrap; }
-  .occ-pill { padding: 4px 10px; border-radius: 14px; font-size: 11px; font-weight: 500; display: flex; align-items: center; gap: 4px; border: 1px solid; }
-  .occ-pill.occ { background: var(--green-bg); color: var(--green); border-color: rgba(93,202,165,0.3); }
-  .occ-pill.soon { background: var(--amber-bg); color: var(--amber); border-color: rgba(239,176,112,0.3); }
-  .occ-pill.vacant { background: var(--surface2); color: var(--muted); border-color: var(--border); }
-  .occ-pill.ac-alert { background: var(--red-bg); color: var(--red); border-color: rgba(237,106,94,0.3); }
-  /* AC state badge on room device cards */
-  .ac-badge { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 7px; font-size: 13px; flex-shrink: 0; }
-  .ac-badge.ac-on { background: var(--blue-bg); color: var(--blue); }
-  .ac-badge.ac-off { background: var(--surface3); color: var(--muted); }
-  .ac-badge.ac-alert { background: var(--red-bg); color: var(--red); }
+  /* Doors and rooms */
+  .banner { display: flex; gap: 10px; align-items: flex-start; background: var(--amber-bg); color: var(--amber); border-radius: var(--r); padding: 12px 14px; margin: 8px 0 12px; font-size: 14px; }
+  .banner i { font-size: 18px; margin-top: 1px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 12px; }
+  .card { background: var(--surface); border-radius: 16px; padding: 18px; display: flex; flex-direction: column; min-width: 0; }
+  .card.open { grid-column: 1 / -1; }
+  .card-top h3 { font: inherit; }
+  .card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 15px; color: var(--text2); font-weight: 500; }
+  .chip { font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 12px; background: var(--surface3); color: var(--text2); white-space: nowrap; }
+  .chip.green { background: var(--green-bg); color: var(--green); }
+  .chip.amber { background: var(--amber-bg); color: var(--amber); }
+  .chip.red { background: var(--red-bg); color: var(--red); }
+  .guest { font-size: 24px; font-weight: 600; line-height: 1.2; margin-top: 12px; overflow-wrap: anywhere; }
+  .guest.none { color: var(--muted); font-weight: 500; }
+  .sub { font-size: 14px; color: var(--text2); margin-top: 4px; }
+  .next { font-size: 13px; color: var(--muted); margin-top: 12px; }
+  .next b { color: var(--text2); font-weight: 500; }
+  .card-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: auto; padding-top: 16px; font-size: 13px; color: var(--text2); }
+  .fact { display: inline-flex; align-items: center; gap: 5px; }
+  .fact.amber { color: var(--amber); } .fact.red { color: var(--red); }
+  .card-foot button, .door-row button { min-height: 44px; }
+  .codes-btn { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; background: none; border: none; color: var(--text2); font-size: 13px; font-weight: 500; padding: 0 4px; }
+  .codes-btn:hover { color: var(--text); }
+  .card-codes { margin: 14px -18px -18px; padding: 4px 10px 10px; border-top: 1px solid var(--border2); }
+  .codes-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr)); gap: 6px; }
+  .code-item { flex-wrap: wrap; }
+  .code-item .code-left { flex: 1 1 100%; }
+  .code-actions { margin-left: auto; }
+  .backups { width: 100%; margin: 10px 0 6px; padding: 12px; display: flex; align-items: center; justify-content: space-between; background: var(--surface2); border: none; border-radius: var(--r-sm); color: var(--text2); font-size: 13px; }
+  /* Next 7 days */
+  .week { background: var(--surface); border-radius: 16px; padding: 14px 18px 16px; --label: 74px; }
+  .week-row { display: grid; grid-template-columns: var(--label) 1fr; align-items: center; font-size: 14px; font-weight: 500; color: var(--text2); }
+  .week-days { display: grid; grid-template-columns: repeat(7, 1fr); padding-bottom: 8px; font-size: 13px; font-weight: 400; color: var(--muted); }
+  .week-days .today { color: var(--text); font-weight: 600; }
+  @media (max-width: 360px) { .week-days { letter-spacing: -0.02em; } .week-days .today { font-weight: 500; } }
+  .lane { position: relative; height: 46px; overflow: hidden; background: repeating-linear-gradient(90deg, var(--border) 0 1px, transparent 1px calc(100% / 7)); }
+  .lane::after { content: ''; position: absolute; top: 0; bottom: 0; left: var(--now); width: 2px; background: var(--text); }
+  .stay { position: absolute; z-index: 1; cursor: pointer; top: 5px; bottom: 5px; display: flex; align-items: center; padding: 0 10px; border-radius: 8px; background: var(--surface3); color: var(--text); font-size: 13px; font-weight: 600; }
+  .stay.here { background: #2f7d64; color: #fff; }
+  .stay.from { border-top-left-radius: 0; border-bottom-left-radius: 0; }
+  .stay.on { border-top-right-radius: 0; border-bottom-right-radius: 0; }
+  .stay span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  /* Doors */
+  .doors { background: var(--surface); border-radius: 16px; padding: 2px 18px; }
+  .door + .door { border-top: 1px solid var(--border2); }
+  .door-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 12px 0; font-size: 13px; color: var(--text2); }
+  .door-who { flex: 1 1 240px; min-width: 0; }
+  .door-who h3 { font-size: 15px; font-weight: 600; color: var(--text); }
+  .door-row .codes-btn { margin-left: 0; }
+  .door .card-codes { margin: 0 -8px; padding: 0 0 12px; border-top: none; }
+  @media (max-width: 600px) {
+    .week { padding: 12px 10px 10px; --label: 54px; }
+    .card-foot, .door-row { column-gap: 8px; }
+    .card-foot .lock-btn { min-width: 0; padding: 0 12px; }
+    .week-days { font-size: 12px; }
+    .week-days i { display: block; }
+    .stay { padding: 0 6px; font-size: 12px; }
+    .door-who { flex-basis: 100%; }
+    .door-row .codes-btn { margin-left: auto; }
+  }
+  .week-days i { font-style: normal; }
+  .code-actions .code-btn { width: 44px; }
+  .section-title .action { min-height: 44px; min-width: 44px; }
+  .filter-chip { min-width: 44px; }
+  .backups, .sheet button, .filter-chip, .convert-btn { min-height: 44px; }
+  .dates-row > * { min-width: 0; width: 100%; }
+  @media (max-width: 480px) { .dates-row { display: grid; grid-template-columns: 1fr; } }
+  .preset-chip { font-size: 13px; }
+  input { color-scheme: dark; }
+  input::placeholder { color: var(--muted); opacity: 1; }
+  ::selection { background: var(--green); color: var(--bg); }
+  input { caret-color: var(--green); }
+  .search { width: 100%; height: 44px; margin: 16px 0 0; padding: 0 14px; background: var(--surface); border: 1px solid var(--border2); border-radius: var(--r); color: var(--text); font-size: 16px; }
+  button:focus-visible, input:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 </style>
 </head>
 <body>
 
 <header>
   <div class="logo-block">
-    <div class="logo-eyebrow" id="siteEyebrow">Rosehill</div>
-    <div class="logo-name">Locks</div>
+    <h1 class="logo-name"><span id="siteEyebrow">Rosehill</span> locks</h1>
   </div>
   <button class="live-pill" id="livePill" onclick="loadCodes()"><span class="dot"></span><span id="liveTxt">Loading</span></button>
 </header>
@@ -247,14 +262,14 @@
 </div>
 
 <div class="bottom-nav">
-  <button class="nav-item active" id="tab-locks" onclick="showTab('locks')"><i class="ti ti-lock nav-icon"></i>Locks</button>
+  <button class="nav-item active" aria-current="page" id="tab-locks" onclick="showTab('locks')"><i class="ti ti-lock nav-icon"></i>Locks</button>
   <button class="nav-item" id="tab-sync" onclick="showTab('sync')"><i class="ti ti-refresh nav-icon"></i>Sync</button>
   <button class="nav-item" id="tab-log" onclick="showTab('log')"><i class="ti ti-file-text nav-icon"></i>Log</button>
   <button class="nav-item" onclick="loadDashboard()"><i class="ti ti-reload nav-icon"></i>Reload</button>
 </div>
 
 <div class="sheet-bg" id="sheetBg" onclick="if(event.target===this)closeSheet()">
-  <div class="sheet" id="sheetContent"></div>
+  <div class="sheet" id="sheetContent" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" tabindex="-1"></div>
 </div>
 
 <div class="toast" id="toast"></div>
@@ -266,13 +281,16 @@ let RP = 's~ ', WP = 'h~ ';
 let BASEMENT_ID = 'd1bb8bdc-a681-4c8c-829c-42e8f0726387';
 let SITE_NAME = 'Rosehill';
 const CHECKIN_H=12, CHECKIN_M=0;
-const CHECKOUT_H=10, CHECKOUT_M=0;
+const CHECKOUT_H=10, CHECKOUT_M=30;
 
-let devices=[], stats={inSync:0,toAdd:0,toRemove:0,whole:0,total:0,online:0,last:null};
-let logs=[], tab='locks', expanded=new Set(), filter='all', roomFilter='all';
+let devices=[], stats={inSync:0,toAdd:0,toRemove:0,whole:0,backups:0,total:0,online:0,last:null};
+let logs=[], tab='locks', expanded=new Set(), filter='all';
+const revealed=new Set(), openBackups=new Set();
+let askUnlock = {id:null, at:0, timer:null};
+const lockBusy = new Set();
 let currentPreset = null, currentEarlyOffset = 0, currentLateOffset = 0;
 let haSummary = null;
-let syncStatus = null, persistentLog = [], searchQuery = '';
+let syncStatus = null, persistentLog = [], searchText = '', searchQuery = '';
 
 function esc(s) {
   return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -352,29 +370,42 @@ async function loadDashboard() {
   }
 }
 
+// Codes plus the device list, which carries lock state and battery. Only the newest run may write.
+let loadRun = 0;
 async function loadCodes() {
+  const run = ++loadRun;
   document.getElementById('liveTxt').textContent='Refreshing';
   document.getElementById('livePill').className='live-pill warn';
-  loadHaSummary();
-  loadSyncStatus();
   try {
-    await Promise.all(devices.map(async d=>{
-      const [mc,uc] = await Promise.all([
-        api(d._acct,'/access_codes/list?device_id='+d.device_id),
-        api(d._acct,'/access_codes/unmanaged/list?device_id='+d.device_id).catch(()=>({access_codes:[]}))
-      ]);
-      d._codes = mc.access_codes||[];
-      d._unmanaged = uc.access_codes||[];
-    }));
+    await Promise.all([loadHaSummary(), loadSyncStatus(),
+      Promise.all([api(1,'/devices/list'), api(2,'/devices/list')]).then(lists => {
+        if (run!==loadRun) return;
+        const fresh = lists.flatMap(r=>r.devices||[]);
+        devices.forEach(d => { d.properties = fresh.find(f=>f.device_id===d.device_id)?.properties || d.properties; });
+      }),
+      ...devices.map(async d=>{
+        const [mc,uc] = await Promise.all([
+          api(d._acct,'/access_codes/list?device_id='+d.device_id),
+          api(d._acct,'/access_codes/unmanaged/list?device_id='+d.device_id).catch(()=>({access_codes:[]}))
+        ]);
+        if (run!==loadRun) return;
+        d._codes = mc.access_codes||[];
+        d._unmanaged = uc.access_codes||[];
+      })]);
+    if (run!==loadRun) return;
     computeStats();
     stats.last = new Date();
     document.getElementById('liveTxt').textContent='Live · '+stats.last.toLocaleTimeString();
     document.getElementById('livePill').className='live-pill';
     render();
   } catch(e) {
+    if (run!==loadRun) return;
     addLog('Refresh failed: '+e.message,'error');
-    document.getElementById('liveTxt').textContent='Error';
+    document.getElementById('liveTxt').textContent = stats.last ? 'Old, from '+stats.last.toLocaleTimeString() : 'Not loaded';
     document.getElementById('livePill').className='live-pill err';
+    // Without codes every room would look empty, so say it failed instead.
+    if (devices.every(d=>d._codes)) render();
+    else document.getElementById('mainContent').innerHTML='<div class="loading" style="color:var(--red)">Could not load the door codes. Tap Reload to try again.</div>';
   }
 }
 
@@ -394,9 +425,13 @@ function computeStats() {
   });
   const mn = new Set(managed.keys());
   stats.inSync = [...roomNames].filter(n=>mn.has(n)).length;
-  stats.toAdd = [...roomNames].filter(n=>!mn.has(n) && !SKIP.includes(n)).length;
+  stats.toAdd = [...roomNames].filter(n=>!mn.has(n) && !whole.has(n) && !SKIP.includes(n)).length;
   stats.toRemove = [...mn].filter(n=>!roomNames.has(n)).length;
-  stats.whole = whole.size;
+  // Backup codes sit on the front door but are never copied to the rooms (seam_sync.py skips them).
+  const wholeGuests = [...whole.values()].filter(c=>!isBackup(c));
+  stats.whole = wholeGuests.length;
+  stats.backups = whole.size - wholeGuests.length;
+  stats.toAdd += wholeGuests.filter(c=>rooms.some(d=>!d._codes.some(x=>x.name===WP+c.name || x.code===c.code))).length;
 }
 
 function batteryLevel(level) {
@@ -432,7 +467,7 @@ function fmtDate(d) {
   const sameDay = (a,b) => a.toDateString()===b.toDateString();
   const time = dt.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
   if (sameDay(dt, now)) return 'Today '+time;
-  if (sameDay(dt, tomorrow)) return 'Tom '+time;
+  if (sameDay(dt, tomorrow)) return 'Tomorrow '+time;
   return dt.toLocaleDateString('en-US',{month:'short',day:'numeric'})+' '+time;
 }
 
@@ -446,345 +481,265 @@ function isExpired(c) {
   return new Date(c.ends_at) < new Date();
 }
 
-function minutesUntil(isoDate) {
-  if (!isoDate) return null;
-  const diff = new Date(isoDate) - Date.now();
-  return diff > 0 ? Math.floor(diff / 60000) : null;
-}
-
-function fmtCountdown(minutes) {
-  if (minutes == null) return '';
-  if (minutes < 60) return minutes + 'm';
-  const h = Math.floor(minutes / 60), m = minutes % 60;
-  return h + 'h' + (m > 0 ? ' ' + m + 'm' : '');
-}
-
 function shortRoom(key) {
   return (key||'').replace('Rosehill Pl ', '').replace(' New', '');
 }
 
-function renderNextUp() {
-  if (!haSummary) return '';
-  const rooms = Object.entries(haSummary.rooms || {});
-  let arriving = null, arrivMins = Infinity;
-  let departing = null, deptMins = Infinity;
+const isBackup = c => (c.name||'').includes('Airbnb Backup');
 
-  rooms.forEach(([key, r]) => {
-    const inMins = minutesUntil(r.next_guest?.starts_at);
-    if (inMins != null && inMins < arrivMins) { arrivMins = inMins; arriving = {key, r, guest: r.next_guest, mins: inMins}; }
-    const outMins = minutesUntil(r.active_guest?.ends_at);
-    if (outMins != null && outMins < deptMins) { deptMins = outMins; departing = {key, r, guest: r.active_guest, mins: outMins}; }
-  });
-
-  const occHtml = rooms.map(([key, r]) => {
-    const label = shortRoom(key);
-    const baseCls = r.occupied_now ? 'occ' : (minutesUntil(r.next_guest?.starts_at) != null && minutesUntil(r.next_guest?.starts_at) < 240 ? 'soon' : 'vacant');
-    const acAlert = r.ac_on === true && !r.occupied_now;
-    const cls = acAlert ? 'ac-alert' : baseCls;
-    const icon = r.occupied_now ? 'ti-bed' : (baseCls === 'soon' ? 'ti-clock' : 'ti-bed-off');
-    const snowflake = r.ac_on === true ? `<i class="ti ti-snowflake" style="font-size:9px"></i>` : '';
-    const title = acAlert ? 'AC on — room vacant!' : (r.ac_on === true ? 'AC on' : '');
-    return `<span class="occ-pill ${cls}" title="${esc(title)}"><i class="ti ${icon}" style="font-size:11px"></i>${esc(label)}${snowflake}</span>`;
-  }).join('');
-
-  const arrCard = arriving
-    ? `<div class="nup-card arr">
-        <div class="nup-label" style="color:var(--green)"><i class="ti ti-login" style="font-size:10px"></i>Arriving</div>
-        <div class="nup-name">${esc(arriving.guest.name)}</div>
-        <div class="nup-room">${esc(shortRoom(arriving.key))}</div>
-        <div class="nup-countdown" style="color:var(--green)">${fmtCountdown(arriving.mins)}</div>
-        <div class="nup-time">${fmtDate(arriving.guest.starts_at)}</div>
-      </div>`
-    : `<div class="nup-card arr" style="opacity:0.4">
-        <div class="nup-label" style="color:var(--green)"><i class="ti ti-login" style="font-size:10px"></i>Arriving</div>
-        <div style="color:var(--muted);font-size:12px;margin-top:8px">No arrivals soon</div>
-      </div>`;
-
-  const depCard = departing
-    ? `<div class="nup-card dep">
-        <div class="nup-label" style="color:var(--amber)"><i class="ti ti-logout" style="font-size:10px"></i>Departing</div>
-        <div class="nup-name">${esc(departing.guest.name)}</div>
-        <div class="nup-room">${esc(shortRoom(departing.key))}</div>
-        <div class="nup-countdown" style="color:var(--amber)">${fmtCountdown(departing.mins)}</div>
-        <div class="nup-time">${fmtDate(departing.guest.ends_at)}</div>
-      </div>`
-    : `<div class="nup-card dep" style="opacity:0.4">
-        <div class="nup-label" style="color:var(--amber)"><i class="ti ti-logout" style="font-size:10px"></i>Departing</div>
-        <div style="color:var(--muted);font-size:12px;margin-top:8px">No checkouts soon</div>
-      </div>`;
-
-  return `<div class="occ-strip">${occHtml}</div><div class="next-up">${arrCard}${depCard}</div>`;
+// "1/15 Alex Ab12Cd" -> Alex / Airbnb; "Sam Smith Booking.com" -> Sam Smith / Booking.com
+function guestOf(raw) {
+  const a = /^\d\d\/\d\d (.+) \S{6}$/.exec(raw);
+  if (a) return {name:a[1], source:'Airbnb'};
+  const b = /^(.+) (Booking\.com|Vrbo)$/i.exec(raw);
+  return b ? {name:b[1], source:b[2]} : {name:raw, source:''};
 }
 
-function todaysActivity() {
-  // Prefer haSummary — computed server-side, includes Back Door / basement
-  if (haSummary?.summary) {
-    const ins  = (haSummary.summary.todays_checkins  || []).map(e=>({type:'in',  name:e.name, time:e.time, deviceName:e.device}));
-    const outs = (haSummary.summary.todays_checkouts || []).map(e=>({type:'out', name:e.name, time:e.time, deviceName:e.device}));
-    return [...ins, ...outs].sort((a,b)=>new Date(a.time)-new Date(b.time));
-  }
-  // Fallback: scan Account 1 codes only
-  const now = new Date();
-  const sameDay = (a)=> new Date(a).toDateString()===now.toDateString();
-  const events = [];
-  devices.filter(d=>d._acct===1).forEach(d=>{
-    (d._codes||[]).forEach(c=>{
-      if (!c.name || SKIP.includes(c.name)) return;
-      if (c.type!=='time_bound') return;
-      const display = codeDisplayName(c);
-      if (c.starts_at && sameDay(c.starts_at)) events.push({type:'in', name:display, time:c.starts_at, deviceName:d.properties?.name||'Room'});
-      if (c.ends_at && sameDay(c.ends_at)) events.push({type:'out', name:display, time:c.ends_at, deviceName:d.properties?.name||'Room'});
-    });
-  });
-  const seen=new Set(), uniq=[];
-  events.sort((a,b)=>new Date(a.time)-new Date(b.time)).forEach(e=>{
-    const k=e.type+'|'+e.name;
-    if (!seen.has(k)) { seen.add(k); uniq.push(e); }
-  });
-  return uniq;
+// Guest stays on one lock, soonest first. Whole-home copies count for the room.
+function staysOn(d) {
+  return (d._codes||[])
+    .filter(c => c.name && c.type==='time_bound' && c.starts_at && !isExpired(c) && !SKIP.includes(c.name) && !isBackup(c))
+    .sort((a,b) => new Date(a.starts_at)-new Date(b.starts_at));
 }
 
-function renderTodayCard() {
-  const today = todaysActivity();
-  if (!today.length) return '';
-  return `<div class="section-title">Today's activity</div>
-  <div class="today-card">
-    ${today.map(e=>`<div class="today-row">
-      <div class="today-ico ${e.type}"><i class="ti ti-${e.type==='in'?'login':'logout'}"></i></div>
-      <div class="today-text">
-        <div class="today-name">${esc(e.name)}</div>
-        <div class="today-meta">${e.type==='in'?'Check-in':'Check-out'} · ${esc(e.deviceName||e.device?.properties?.name||'Room')} · ${fmtDate(e.time)}</div>
-      </div>
-    </div>`).join('')}
+// One entry per guest and time, listing every lock the code is on.
+function groupEvents(events) {
+  const seen = new Map();
+  events.forEach(e => {
+    const k = [e.type, e.raw, +new Date(e.time)].join('|');
+    if (!seen.has(k)) seen.set(k, {...e, devs:[]});
+    seen.get(k).devs.push(e.d);
+  });
+  const nRooms = devices.filter(d=>d._acct===1).length;
+  return [...seen.values()].sort((a,b)=>new Date(a.time)-new Date(b.time)).map(e => {
+    const rooms = e.devs.filter(d=>d._acct===1).map(deviceName).sort();
+    const doors = e.devs.filter(d=>d._acct!==1).map(d=>deviceName(d).toLowerCase());
+    const where = nRooms>1 && rooms.length===nRooms ? ['Whole home'] : [...rooms, ...doors];
+    const text = where.join(' + ');
+    return {...e, ...guestOf(e.raw), where: text.charAt(0).toUpperCase()+text.slice(1)};
+  });
+}
+
+function deviceName(d) { return shortRoom(d.properties?.name || d.device_id); }
+
+function matchesSearch(c) { return codeDisplayName(c).toLowerCase().includes(searchQuery); }
+
+function renderCode(d, c) {
+  const t = codeType(c), expired = isExpired(c), id = c.access_code_id;
+  const isPerm = t==='p', g = guestOf(codeDisplayName(c));
+  const tag = {s:'Auto copy', h:'Whole home', p:'Permanent', u:'Unmanaged'}[t];
+  const shown = revealed.has(id);
+  const args = `'${d.device_id}','${id}'`;
+  const meta = [g.source, tag, fmtDates(c)].filter(Boolean).map(esc).join(' · ');
+  return `<div class="code-item ${t==='u'?'unmanaged':''} ${expired?'expired':''}">
+    <div class="code-left">
+      <div class="code-name">${esc(g.name)}</div>
+      <div class="code-meta">${meta}</div>
+    </div>
+    <button class="code-pin" onclick="togglePin('${id}')" aria-label="${shown?'Hide PIN':'Show PIN'}" title="${shown?'Hide PIN':'Show PIN'}">${shown ? esc(c.code||'none') : '••••'}</button>
+    <div class="code-actions">
+      ${t==='u' ? `<button class="convert-btn" onclick="convertCode(${d._acct},'${id}')">Convert</button>` : `
+      <button class="code-btn" onclick="copyPin(${args})" aria-label="Copy PIN" title="Copy PIN"><i class="ti ti-copy"></i></button>
+      ${isPerm ? '' : `<button class="code-btn" onclick="sharePin(${args})" aria-label="Share PIN" title="Share PIN"><i class="ti ti-share-2"></i></button>
+      ${!t && c.type==='time_bound' && !expired ? `<button class="code-btn" onclick="openShiftSheet(${d._acct},'${id}','${d.device_id}')" aria-label="Shift check-in time" title="Shift check-in time"><i class="ti ti-clock"></i></button>` : ''}
+      <button class="code-btn" onclick="openEditSheet(${d._acct},'${id}','${d.device_id}')" aria-label="Edit" title="Edit"><i class="ti ti-pencil"></i></button>
+      <button class="code-btn del" onclick="delCode(${d._acct},'${id}')" aria-label="Delete" title="Delete"><i class="ti ti-x"></i></button>`}`}
+    </div>
   </div>`;
 }
 
-function renderDeviceCard(d, type) {
-  const isOpen = expanded.has(d.device_id);
-  const online = d.properties?.online;
-  const battery = batteryLevel(d.properties?.battery?.level);
-  const locked = d.properties?.locked;
-  const name = d.properties?.name || d.device_id;
-  const codes = d._codes||[], unmanaged = d._unmanaged||[];
-  const icon = type==='door' ? 'ti-door' : 'ti-bed';
-  const roomSummary = (type === 'room' && haSummary?.rooms) ? haSummary.rooms[name] : null;
-  const acOn = roomSummary?.ac_on;
-  const acAlert = acOn === true && !roomSummary?.occupied_now;
+function renderCodes(d) {
+  const all = [...(d._codes||[]), ...(d._unmanaged||[]).map(c=>({...c,_unmanaged:true}))];
+  const items = all.filter(c => {
+    const t = codeType(c);
+    if (searchQuery && !matchesSearch(c)) return false;
+    if (filter==='active') return !isExpired(c) && t!=='u';
+    return filter==='all' || t==={auto:'s',whole:'h',perm:'p',unmanaged:'u'}[filter];
+  });
+  const rank = c => c._unmanaged ? 0 : c.type==='time_bound' ? 1 : 2;
+  const main = items.filter(c=>!isBackup(c)).sort((a,b)=>rank(a)-rank(b) || new Date(a.starts_at||0)-new Date(b.starts_at||0));
+  const backups = items.filter(isBackup);
+  const showBackups = openBackups.has(d.device_id) || !!searchQuery;
+  const list = cs => `<div class="codes-list">${cs.map(c=>renderCode(d,c)).join('')}</div>`;
+  const name = deviceName(d);
+  return `<div class="card-codes">
+    <div class="filter-row">
+      ${['all','active','auto','whole','perm','unmanaged'].map(f=>`<button class="filter-chip ${filter===f?'active':''}" onclick="setFilter('${f}')">${f.charAt(0).toUpperCase()+f.slice(1)}</button>`).join('')}
+    </div>
+    ${main.length ? list(main) : items.length ? '' : '<div class="empty-codes">No codes match</div>'}
+    ${backups.length ? `<button class="backups" onclick="toggleBackups('${d.device_id}')" aria-expanded="${showBackups}"><span>Airbnb backup codes (${backups.length})</span><i class="ti ti-chevron-down chev ${showBackups?'open':''}"></i></button>${showBackups ? list(backups) : ''}` : ''}
+    <button class="add-code-btn" style="width:100%;margin-top:8px" onclick="openAddSheet(${d._acct},'${d.device_id}')"><i class="ti ti-plus"></i>Add code to ${esc(name)}</button>
+  </div>`;
+}
 
-  let items = [...codes.map(c=>({...c,_unmanaged:false})), ...unmanaged.map(c=>({...c,_unmanaged:true}))];
-  if (filter!=='all') {
-    items = items.filter(c=>{
-      const t = codeType(c);
-      if (filter==='auto') return t==='s';
-      if (filter==='whole') return t==='h';
-      if (filter==='perm') return t==='p';
-      if (filter==='unmanaged') return t==='u';
-      if (filter==='active') return !isExpired(c) && t!=='u';
-      return true;
-    });
-  }
-  if (searchQuery) {
-    items = items.filter(c => codeDisplayName(c).toLowerCase().includes(searchQuery));
-  }
+function renderDeviceCard(d) {
+  const p = d.properties||{}, name = deviceName(d);
+  const stays = staysOn(d), now = Date.now();
+  const current = stays.filter(c=>new Date(c.starts_at)<=now), next = stays.find(c=>new Date(c.starts_at)>now);
+  const guest = current[0], acOn = haSummary?.rooms?.[p.name]?.ac_on;
+  const nextToday = next && new Date(next.starts_at).toDateString()===new Date().toDateString();
 
-  let codesHtml = '';
-  if (!items.length) {
-    codesHtml = '<div class="empty-codes">No codes match filter</div>';
+  let chip = '', head, sub = '';
+  if (guest) {
+    const g = guestOf(codeDisplayName(guest));
+    chip = '<span class="chip green">Occupied</span>';
+    head = `<div class="guest">${esc(g.name)}</div>`;
+    sub = [g.source, codeType(guest)==='h' && 'whole home', 'out '+fmtDate(guest.ends_at)].filter(Boolean).join(' · ');
   } else {
-    codesHtml = '<div class="codes-list">';
-    items.forEach(c=>{
-      const t = codeType(c);
-      const tagCls = {s:'auto',h:'whole',p:'perm',u:'unmanaged'};
-      const tagLbls = {s:'AUTO',h:'WHOLE',p:'PERM',u:'UNMANAGED'};
-      const display = codeDisplayName(c);
-      const isPerm = SKIP.includes(c.name||'');
-      const expired = isExpired(c);
-
-      if (c._unmanaged) {
-        codesHtml += `<div class="code-item unmanaged">
-          <div class="code-left">
-            <div class="code-name-row">
-              <i class="ti ti-alert-triangle" style="font-size:13px;color:var(--amber)"></i>
-              <span class="code-name">${esc(display)}</span>
-            </div>
-            <div class="code-meta">${fmtDates(c)}</div>
-          </div>
-          <button class="code-pin">${esc(c.code)||'****'}</button>
-          <button class="convert-btn" onclick="convertCode(${d._acct},'${c.access_code_id}')">Convert</button>
-        </div>`;
-      } else {
-        codesHtml += `<div class="code-item ${tagCls[t]||''} ${expired?'expired':''}">
-          <div class="code-left">
-            <div class="code-name-row">
-              ${t ? `<span class="code-tag ${t}">${tagLbls[t]}</span>` : ''}
-              <span class="code-name">${esc(display)}</span>
-            </div>
-            <div class="code-meta">${fmtDates(c)}</div>
-          </div>
-          <button class="code-pin ${isPerm?'perm':''}" onclick="copyPin('${c.code||''}')">${esc(c.code)||'****'}</button>
-          <div class="code-actions">
-            ${!isPerm ? `<button class="code-btn" onclick="sharePin('${esc(display).replace(/'/g,"\\'")}','${c.code||''}')" aria-label="Share"><i class="ti ti-share-2"></i></button>` : ''}
-            ${!isPerm && t !== 's' && t !== 'h' && c.type === 'time_bound' && !expired ? `<button class="code-btn" onclick="openShiftSheet(${d._acct},'${c.access_code_id}','${d.device_id}')" aria-label="Shift check-in time" title="Shift check-in time"><i class="ti ti-clock"></i></button>` : ''}
-            ${!isPerm ? `<button class="code-btn" onclick="openEditSheet(${d._acct},'${c.access_code_id}','${d.device_id}')" aria-label="Edit"><i class="ti ti-pencil"></i></button>` : ''}
-            ${!isPerm ? `<button class="code-btn del" onclick="delCode(${d._acct},'${c.access_code_id}')" aria-label="Delete"><i class="ti ti-x"></i></button>` : ''}
-          </div>
-        </div>`;
-      }
-    });
-    codesHtml += '</div>';
+    chip = nextToday ? '<span class="chip amber">Arriving today</span>' : '<span class="chip">Empty</span>';
+    head = '<div class="guest none">No guest</div>';
   }
+  if (acOn && !guest) chip = '<span class="chip red">AC on, no guest</span>';
+  const nextHtml = next ? `Next: <b>${esc(guestOf(codeDisplayName(next)).name)}</b> · ${fmtDate(next.starts_at)}` : 'No upcoming guest';
 
-  const meta = [
-    `${codes.length} codes`,
-    unmanaged.length ? `<span class="warn">⚠ ${unmanaged.length} unmanaged</span>` : null,
-  ].filter(Boolean).join(' · ');
-
-  return `<div class="device-card ${isOpen?'open':''}">
-    <div class="device-header" onclick="toggleDevice('${d.device_id}')">
-      <div class="device-icon ${type}"><i class="ti ${icon}"></i></div>
-      <div class="device-text">
-        <div class="device-name">${esc(name)}</div>
-        <div class="device-meta">${meta}</div>
-      </div>
-      <div class="device-actions">
-        ${acOn != null ? `<span class="ac-badge ${acAlert?'ac-alert':acOn?'ac-on':'ac-off'}" title="${acAlert?'AC on — room vacant!':acOn?'AC on':'AC off'}"><i class="ti ti-snowflake"></i></span>` : ''}
-        ${battery.pct!=null ? `<span class="battery-pct ${battery.cls}"><i class="ti ${battery.icon}" style="font-size:14px"></i>${battery.pct}%</span>` : ''}
-        ${online && locked!==undefined ? `<button class="lock-btn ${locked?'locked':'unlocked'}" onclick="event.stopPropagation();doLock(${d._acct},'${d.device_id}',this)"><i class="ti ti-${locked?'lock':'lock-open'}"></i>${locked?'Locked':'Open'}</button>` : `<button class="lock-btn"><i class="ti ti-${online?'circle-check':'circle-x'}"></i>${online?'On':'Off'}</button>`}
-        <i class="ti ti-chevron-down chev ${isOpen?'open':''}"></i>
-      </div>
-    </div>
-    <div class="device-body ${isOpen?'open':''}">
-      <div class="filter-row">
-        ${['all','active','auto','whole','perm','unmanaged'].map(f=>`<button class="filter-chip ${filter===f?'active':''}" onclick="setFilter('${f}')">${f}</button>`).join('')}
-      </div>
-      ${codesHtml}
-      <div class="device-actions-bar">
-        <button class="add-code-btn" onclick="openAddSheet(${d._acct},'${d.device_id}','${esc(name).replace(/'/g,'&apos;')}')"><i class="ti ti-plus"></i>Add code to ${esc(name.split(' ').pop())}</button>
-      </div>
-    </div>
+  return `<div class="card ${isOpen(d)?'open':''}">
+    <div class="card-top"><h3>${esc(name)}</h3>${chip}</div>
+    ${head}
+    ${sub ? `<div class="sub">${esc(sub)}</div>` : ''}
+    <div class="next">${nextHtml}</div>
+    <div class="card-foot">${renderControls(d, acOn)}</div>
+    ${isOpen(d) ? renderCodes(d) : ''}
   </div>`;
+}
+
+function renderDoor(d) {
+  const names = staysOn(d).filter(c=>new Date(c.starts_at)<=Date.now()).map(c=>guestOf(codeDisplayName(c)).name);
+  return `<div class="door">
+    <div class="door-row">
+      <div class="door-who"><h3>${esc(deviceName(d))}</h3>${names.length ? 'Opens for '+esc(names.join(', ')) : 'No guest codes right now'}</div>
+      ${renderControls(d)}
+    </div>
+    ${isOpen(d) ? renderCodes(d) : ''}
+  </div>`;
+}
+
+// One bar per stay. Green has started, grey is coming up, the white line is now.
+function renderWeek(rooms) {
+  const day = i => { const d = new Date(); d.setHours(0,0,0,0); d.setDate(d.getDate()+i); return d; };
+  const start = day(0), end = day(7), pct = t => (new Date(t)-start)/(end-start)*100;
+  const days = [0,1,2,3,4,5,6].map(i => i
+    ? `<span>${day(i).toLocaleDateString('en-US',{weekday:'short'})} <i>${day(i).getDate()}</i></span>`
+    : '<span class="today">Today</span>').join('');
+  const rows = rooms.map(d => {
+    const stays = staysOn(d).filter(c => new Date(c.starts_at)<end).map(c => ({
+      c, name:guestOf(codeDisplayName(c)).name, l:pct(c.starts_at), r:pct(c.ends_at)}));
+    const text = stays.map(s=>s.name+', '+fmtDates(s.c)).join('; ') || 'no stays';
+    return `<div class="week-row"><span>${esc(deviceName(d))}</span><div class="lane" role="img" aria-label="${esc(deviceName(d)+': '+text)}">${stays.map(s =>
+      `<div class="stay ${new Date(s.c.starts_at)<=new Date()?'here':''} ${s.l<0?'from':''} ${s.r>100?'on':''}" style="left:${Math.max(s.l,0)}%;width:calc(${Math.min(s.r,100)-Math.max(s.l,0)}% - 2px)" title="${esc(s.name+', '+fmtDates(s.c))}" onclick="toast(this.title)"><span>${esc(s.name)}</span></div>`).join('')}</div></div>`;
+  }).join('');
+  return `<h2 class="section-title">Next 7 days</h2><div class="week" style="--now:${pct(new Date())}%">
+    <div class="week-row"><span></span><div class="week-days">${days}</div></div>${rows}</div>`;
+}
+
+function isOpen(d) { return expanded.has(d.device_id) || !!searchQuery; }
+
+function renderControls(d, acOn) {
+  const p = d.properties||{}, name = esc(deviceName(d)), battery = batteryLevel(p.battery?.level);
+  const asking = p.locked && askUnlock.id===d.device_id, open = isOpen(d);
+  const label = asking ? `Tap again to unlock ${name}` : p.locked ? `${name} is locked. Unlock` : `${name} is unlocked. Lock`;
+  const lock = lockBusy.has(d.device_id)
+    ? '<button class="lock-btn" disabled>Working…</button>'
+    : p.online && p.locked!==undefined
+    ? `<button class="lock-btn ${asking?'ask':p.locked?'':'unlocked'}" data-lock="${d.device_id}" onclick="tapLock(${d._acct},'${d.device_id}',this,${!!p.locked})" aria-label="${label}" title="${label}">${asking ? 'Unlock?' : `<i class="ti ti-${p.locked?'lock':'lock-open'}"></i>${p.locked?'Locked':'Unlocked'}`}</button>`
+    : `<span class="chip ${p.online?'':'red'}">${p.online?'Online':'Offline'}</span>`;
+  return `${lock}
+    ${battery.pct!=null ? `<span class="fact ${battery.cls}" title="Lock battery"><i class="ti ${battery.icon}"></i>${battery.pct}%</span>` : ''}
+    ${acOn!=null ? `<span class="fact"><i class="ti ti-snowflake"></i>AC ${acOn?'on':'off'}</span>` : ''}
+    <button class="codes-btn" onclick="toggleDevice('${d.device_id}')" aria-expanded="${open}">Codes (${(d._codes||[]).length+(d._unmanaged||[]).length})<i class="ti ti-chevron-down chev ${open?'open':''}"></i></button>`;
+}
+
+// Only shows when something needs attention; the numbers live on the Sync tab.
+function renderBanner() {
+  const offline = devices.filter(d=>d.properties?.online===false).map(d=>deviceName(d)+' lock is offline');
+  const pending = stats.toAdd + stats.toRemove;
+  const issues = (syncStatus?.issues||[]).length;
+  const unmanaged = devices.reduce((s,d)=>s+(d._unmanaged||[]).length,0);
+  const lines = [...offline,
+    pending ? `${pending} code change${pending===1?'':'s'} waiting to sync` : '',
+    issues ? `${issues} sync problem${issues===1?'':'s'}, see the Sync tab` : '',
+    unmanaged ? `${unmanaged} unmanaged code${unmanaged===1?'':'s'}` : ''].filter(Boolean);
+  return lines.length ? `<div class="banner" role="status"><i class="ti ti-alert-triangle"></i><div>${lines.map(esc).join('<br>')}</div></div>` : '';
 }
 
 function renderLocks() {
-  if (!devices.length) {
-    document.getElementById('mainContent').innerHTML = '<div class="loading">No devices</div>';
-    return;
-  }
-  const allDoors    = devices.filter(d=>d._acct===2 && d.device_id !== BASEMENT_ID);
-  const basementDev = devices.find(d=>d.device_id === BASEMENT_ID);
-  const allRooms    = devices.filter(d=>d._acct===1);
+  const main = document.getElementById('mainContent');
+  if (!devices.length) { main.innerHTML = '<div class="loading">No devices</div>'; return; }
+  // Re-rendering replaces the search box, so put the cursor back where it was.
+  const box = document.getElementById('search');
+  const focused = main.contains(document.activeElement) && document.activeElement.getAttribute('onclick');
+  const caret = document.activeElement===box && box ? box.selectionStart : null;
 
-  // Room filter labels derived from actual device names
-  const roomLabels = allRooms.map(d=>shortRoom(d.properties?.name||''));
-  const roomChips = [
-    {key:'all', label:'All'},
-    {key:'whole', label:'Whole House'},
-    ...roomLabels.map(l=>({key:l, label:l}))
-  ];
+  const byName = (a,b) => deviceName(a).localeCompare(deviceName(b), undefined, {numeric:true});
+  const hit = d => !searchQuery || [...(d._codes||[]), ...(d._unmanaged||[])].some(matchesSearch);
+  const rooms = devices.filter(d=>d._acct===1 && hit(d)).sort(byName);
+  const doors = devices.filter(d=>d._acct===2 && hit(d)).sort((a,b)=>(a.device_id===BASEMENT_ID)-(b.device_id===BASEMENT_ID) || byName(a,b));
+  main.innerHTML = renderBanner()
+    + `<input class="search" id="search" type="search" placeholder="Search guest name" aria-label="Search guest name" value="${esc(searchText)}" oninput="setSearch(this.value)">`
+    + (rooms.length ? `<h2 class="section-title">Rooms</h2><div class="grid">${rooms.map(renderDeviceCard).join('')}</div>` : '')
+    + (rooms.length && !searchQuery ? renderWeek(rooms) : '')
+    + (doors.length ? `<h2 class="section-title">Doors</h2><div class="doors">${doors.map(renderDoor).join('')}</div>` : '')
+    + (rooms.length || doors.length ? '' : '<div class="empty-codes">No guest found</div>');
 
-  const doors = roomFilter==='whole' ? allDoors
-              : roomFilter==='all'   ? allDoors
-              : [];
-  const rooms = roomFilter==='whole' ? []
-              : roomFilter==='all'   ? allRooms
-              : allRooms.filter(d=>shortRoom(d.properties?.name||'')===roomFilter);
-
-  const roomFilterHtml = `<div class="filter-row" style="padding:10px 12px 4px">
-    ${roomChips.map(c=>`<button class="filter-chip ${roomFilter===c.key?'active':''}" onclick="setRoomFilter('${esc(c.key)}')">${esc(c.label)}</button>`).join('')}
-  </div>`;
-
-  const searchHtml = `<div class="field" style="padding:0 12px;margin:4px 0 0">
-    <input type="text" placeholder="Search guest name…" value="${esc(searchQuery)}" oninput="setSearch(this.value)">
-  </div>`;
-
-  let html = roomFilterHtml + (roomFilter==='all' ? renderNextUp() : '') + `
-    <div class="stats">
-      <div class="stat"><div class="stat-label">In sync</div><div class="stat-value"><span class="stat-num green">${stats.inSync}</span><span class="stat-sub">/ ${stats.toAdd+stats.inSync}</span></div></div>
-      <div class="stat"><div class="stat-label">Pending</div><div class="stat-value"><span class="stat-num ${stats.toAdd>0?'amber':'green'}">${stats.toAdd}</span><span class="stat-sub">to add</span></div></div>
-      <div class="stat"><div class="stat-label">Whole-house</div><div class="stat-value"><span class="stat-num" style="color:var(--purple)">${stats.whole}</span><span class="stat-sub">guests</span></div></div>
-      <div class="stat"><div class="stat-label">Devices</div><div class="stat-value"><span class="stat-num green">${stats.online}</span><span class="stat-sub">online</span></div></div>
-    </div>
-    ${renderSyncIssues()}
-    ${renderTodayCard()}
-    ${searchHtml}`;
-
-  if (doors.length) {
-    html += `<div class="section-title">Front Door</div>`;
-    doors.forEach(d=>{ html += renderDeviceCard(d, 'door'); });
-  }
-  if (roomFilter==='all' && basementDev) {
-    html += `<div class="section-title">Back Door — Basement</div>`;
-    html += renderDeviceCard(basementDev, 'door');
-  }
-  if (rooms.length) {
-    html += `<div class="section-title">Rooms</div>`;
-    rooms.forEach(d=>{ html += renderDeviceCard(d, 'room'); });
-  }
-
-  document.getElementById('mainContent').innerHTML = html;
+  if (focused) [...main.querySelectorAll('button')].find(b=>b.getAttribute('onclick')===focused)?.focus();
+  if (caret!==null) { const s = document.getElementById('search'); s.focus(); s.setSelectionRange(caret, caret); }
 }
 
 function renderSync() {
-  let upcoming = [];
-  devices.forEach(d=>{
-    (d._codes||[]).forEach(c=>{
-      if (c.type==='time_bound' && c.starts_at && new Date(c.starts_at)>new Date()) {
-        upcoming.push({c,d});
-      }
-    });
-  });
-  upcoming.sort((a,b)=>new Date(a.c.starts_at)-new Date(b.c.starts_at));
-  const upcomingHtml = upcoming.slice(0,5).map(({c,d})=>`<div class="upcoming-row">
+  const upcoming = groupEvents(devices.flatMap(d => staysOn(d)
+    .filter(c => new Date(c.starts_at)>new Date())
+    .map(c => ({type:'in', raw:codeDisplayName(c), time:c.starts_at, d}))));
+  const upcomingHtml = upcoming.slice(0,8).map(e=>`<div class="upcoming-row">
     <div>
-      <div style="font-weight:500">${esc(codeDisplayName(c))}</div>
-      <div style="font-size:11px;color:var(--muted);margin-top:2px">${esc(d.properties?.name||d.device_id)}</div>
+      <div style="font-weight:500">${esc(e.name)}</div>
+      <div style="font-size:13px;color:var(--muted);margin-top:2px">${esc([e.source,e.where].filter(Boolean).join(' · '))}</div>
     </div>
-    <div style="font-size:11px;color:var(--muted);text-align:right;align-self:center">${fmtDate(c.starts_at)}</div>
-  </div>`).join('') || '<div style="color:var(--muted);font-size:13px;text-align:center;padding:8px">No upcoming check-ins</div>';
+    <div style="font-size:13px;color:var(--text2);text-align:right;align-self:center">${fmtDate(e.time)}</div>
+  </div>`).join('') || '<div class="empty-codes">No upcoming check-ins</div>';
 
   const lastRunHtml = syncStatus?.last_run
-    ? `<div style="text-align:center;font-size:11px;color:var(--muted);margin-top:4px">Last sync script run: ${fmtDate(syncStatus.last_run)}</div>` : '';
+    ? `<div style="text-align:center;font-size:12px;color:var(--muted);margin-top:4px">Last sync script run: ${fmtDate(syncStatus.last_run)}</div>` : '';
 
   document.getElementById('mainContent').innerHTML = `
-    <div class="section-title">Sync status</div>
+    <h2 class="section-title">Sync status</h2>
     <div class="stats">
-      <div class="stat"><div class="stat-label">In sync</div><div class="stat-value"><span class="stat-num green">${stats.inSync}</span></div></div>
-      <div class="stat"><div class="stat-label">Pending add</div><div class="stat-value"><span class="stat-num ${stats.toAdd>0?'amber':'green'}">${stats.toAdd}</span></div></div>
-      <div class="stat"><div class="stat-label">Pending remove</div><div class="stat-value"><span class="stat-num ${stats.toRemove>0?'amber':'green'}">${stats.toRemove}</span></div></div>
-      <div class="stat"><div class="stat-label">Whole-house</div><div class="stat-value"><span class="stat-num" style="color:var(--purple)">${stats.whole}</span></div></div>
+      <div class="stat"><div class="stat-label">In sync</div><div class="stat-value"><span class="stat-num">${stats.inSync}</span></div></div>
+      <div class="stat"><div class="stat-label">Pending add</div><div class="stat-value"><span class="stat-num ${stats.toAdd>0?'amber':''}">${stats.toAdd}</span></div></div>
+      <div class="stat"><div class="stat-label">Pending remove</div><div class="stat-value"><span class="stat-num ${stats.toRemove>0?'amber':''}">${stats.toRemove}</span></div></div>
+      <div class="stat"><div class="stat-label">Whole-home guests</div><div class="stat-value"><span class="stat-num">${stats.whole}</span></div></div>
+      <div class="stat"><div class="stat-label">Backup codes</div><div class="stat-value"><span class="stat-num">${stats.backups}</span></div></div>
+      <div class="stat"><div class="stat-label">Locks online</div><div class="stat-value"><span class="stat-num ${stats.online<devices.length?'amber':''}">${stats.online}</span><span class="stat-sub">/ ${devices.length}</span></div></div>
     </div>
     ${renderSyncIssues()}
     ${lastRunHtml}
-    <div class="section-title">Upcoming check-ins</div>
+    <h2 class="section-title">Upcoming check-ins</h2>
     <div class="info-card">${upcomingHtml}</div>
-    <div class="section-title">Code types</div>
-    <div class="info-card">
-      <div class="legend-row"><span class="code-tag s">AUTO</span><span style="color:var(--muted)">Room → Front Door (auto-synced)</span></div>
-      <div class="legend-row"><span class="code-tag h">WHOLE</span><span style="color:var(--muted)">Front Door → All Rooms</span></div>
-      <div class="legend-row"><span class="code-tag p">PERM</span><span style="color:var(--muted)">Permanent (never removed)</span></div>
-      <div class="legend-row"><span class="code-tag u">UNMNG</span><span style="color:var(--muted)">Unmanaged — needs convert</span></div>
-    </div>
-    <div class="section-title">Actions</div>
+    <h2 class="section-title">Actions</h2>
     <div class="actions-row">
       <button class="add-code-btn" onclick="triggerSync()"><i class="ti ti-bolt"></i>Force sync now</button>
       <button class="add-code-btn" onclick="loadCodes()"><i class="ti ti-refresh"></i>Refresh</button>
       <button class="add-code-btn btn-neutral" onclick="convertAll()"><i class="ti ti-wand"></i>Convert unmanaged</button>
       <button class="add-code-btn btn-danger" onclick="deleteExpired()"><i class="ti ti-trash"></i>Delete expired</button>
     </div>
-    <div style="text-align:center;font-size:11px;color:var(--muted);margin-top:16px">Last refresh: ${stats.last?stats.last.toLocaleTimeString():'never'}</div>`;
+    <div style="text-align:center;font-size:12px;color:var(--muted);margin-top:16px">Last refresh: ${stats.last?stats.last.toLocaleTimeString():'never'}</div>`;
+}
+
+// The sync script logs in UTC.
+function localLogTime(line) {
+  return line.replace(/^(\d{4}-\d\d-\d\d) (\d\d:\d\d:\d\d)/, (m,d,t) =>
+    new Date(d+'T'+t+'Z').toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit',second:'2-digit'}));
 }
 
 function renderLog() {
-  let html = `<div class="section-title">Activity log (this session) <button class="action" onclick="logs=[];renderLog()">Clear</button></div>
+  let html = `<div class="section-title"><h2>Activity log (this session)</h2><button class="action" onclick="logs=[];renderLog()">Clear</button></div>
     <div class="log-panel">`;
   if (!logs.length) html += '<div class="log-line">No activity yet</div>';
   logs.forEach(l=>{ html += `<div class="log-line ${l.type}">[${esc(l.t)}] ${esc(l.msg)}</div>`; });
   html += '</div>';
-  html += `<div class="section-title">Sync script log (persistent)</div><div class="log-panel">`;
+  html += `<h2 class="section-title">Sync script log (persistent)</h2><div class="log-panel">`;
   if (!persistentLog.length) html += '<div class="log-line">No log yet</div>';
   else persistentLog.slice().reverse().forEach(line => {
     const cls = /\[ERROR\]/.test(line) ? 'error' : /\[WARNING\]/.test(line) ? 'warn' : 'info';
-    html += `<div class="log-line ${cls}">${esc(line)}</div>`;
+    html += `<div class="log-line ${cls}">${esc(localLogTime(line))}</div>`;
   });
   html += '</div>';
   document.getElementById('mainContent').innerHTML = html;
@@ -798,8 +753,9 @@ function render() {
 
 function showTab(t) {
   tab = t;
-  document.querySelectorAll('.nav-item').forEach(el=>el.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(el=>{ el.classList.remove('active'); el.removeAttribute('aria-current'); });
   document.getElementById('tab-'+t)?.classList.add('active');
+  document.getElementById('tab-'+t)?.setAttribute('aria-current','page');
   render();
   if (t === 'log') loadSyncLog().then(()=>{ if (tab==='log') renderLog(); });
 }
@@ -810,7 +766,9 @@ function toggleDevice(id) {
 }
 
 function setFilter(f) { filter = f; renderLocks(); }
-function setRoomFilter(r) { roomFilter = r; renderLocks(); }
+function toggleBackups(id) { openBackups.has(id) ? openBackups.delete(id) : openBackups.add(id); renderLocks(); }
+function togglePin(id) { revealed.has(id) ? revealed.delete(id) : revealed.add(id); renderLocks(); }
+function findCode(deviceId, codeId) { return devices.find(d=>d.device_id===deviceId)?._codes?.find(c=>c.access_code_id===codeId); }
 
 function pad(n) { return String(n).padStart(2,'0'); }
 function toLocal(d) {
@@ -842,7 +800,7 @@ function computePresetDates(preset, earlyOffset=0, lateOffset=0) {
   return {start, end};
 }
 
-function openAddSheet(acct, deviceId, deviceName) {
+function openAddSheet(acct, deviceId) {
   currentPreset = 'tonight';
   currentEarlyOffset = 0;
   currentLateOffset = 0;
@@ -851,17 +809,17 @@ function openAddSheet(acct, deviceId, deviceName) {
     <div class="sheet-handle"></div>
     <div class="sheet-header">
       <div>
-        <div class="sheet-title">Add code</div>
-        <div class="sheet-sub">To ${esc(deviceName)}</div>
+        <h2 class="sheet-title" id="sheetTitle">Add code</h2>
+        <div class="sheet-sub">To ${esc(deviceName(devices.find(d=>d.device_id===deviceId)))}</div>
       </div>
       <button class="sheet-close" onclick="closeSheet()" aria-label="Close"><i class="ti ti-x"></i></button>
     </div>
     <div class="field">
-      <label class="field-label">Guest name</label>
+      <label class="field-label" for="addName">Guest name</label>
       <input type="text" id="addName" placeholder="e.g. John Smith" autocomplete="off">
     </div>
     <div class="field">
-      <label class="field-label">4-digit PIN</label>
+      <label class="field-label" for="addPin">4-digit PIN</label>
       <div class="pin-row">
         <input type="text" id="addPin" inputmode="numeric" maxlength="4" placeholder="0000">
         <button onclick="randomPin('addPin')"><i class="ti ti-dice"></i>Random</button>
@@ -884,8 +842,8 @@ function openAddSheet(acct, deviceId, deviceName) {
     <div class="field">
       <label class="field-label">Check-in → Check-out</label>
       <div class="dates-row">
-        <input type="datetime-local" id="addStart" value="${toLocal(dates.start)}">
-        <input type="datetime-local" id="addEnd" value="${toLocal(dates.end)}">
+        <input type="datetime-local" aria-label="Check-in" id="addStart" value="${toLocal(dates.start)}">
+        <input type="datetime-local" aria-label="Check-out" id="addEnd" value="${toLocal(dates.end)}">
       </div>
     </div>
     <div class="sheet-actions">
@@ -893,7 +851,7 @@ function openAddSheet(acct, deviceId, deviceName) {
       <button class="confirm" onclick="submitAdd(${acct},'${deviceId}')"><i class="ti ti-check"></i>Create code</button>
     </div>`;
   document.getElementById('sheetContent').innerHTML = sheet;
-  document.getElementById('sheetBg').classList.add('open');
+  showSheet();
   document.querySelector('.preset-chip[data-preset="tonight"]')?.classList.add('active');
   setTimeout(()=>document.getElementById('addName').focus(), 100);
 }
@@ -959,15 +917,16 @@ async function submitAdd(acct, deviceId) {
   const end = document.getElementById('addEnd').value;
   if (!name || !pin) return toast('Name and PIN required','error');
   if (!/^\d{4}$/.test(pin)) return toast('PIN must be 4 digits','error');
+  if ((currentPreset!=='permanent' || start || end) && !(start && end && new Date(end)>new Date(start))) return toast('Set a check-in and a later check-out','error');
   try {
     const body = { device_id: deviceId, name, code: pin };
-    if (start && end) {
+    if (currentPreset!=='permanent' || start || end) {
       body.starts_at = new Date(start).toISOString();
       body.ends_at = new Date(end).toISOString();
     }
     await api(acct, '/access_codes/create', 'POST', body);
     toast('Code added','success');
-    addLog('Added "'+name+'" ('+pin+')','success');
+    addLog('Added "'+name+'"','success');
     closeSheet();
     await loadCodes();
   } catch(e) {
@@ -990,17 +949,17 @@ function openEditSheet(acct, codeId, deviceId) {
     <div class="sheet-handle"></div>
     <div class="sheet-header">
       <div>
-        <div class="sheet-title">Edit code</div>
+        <h2 class="sheet-title" id="sheetTitle">Edit code</h2>
         <div class="sheet-sub">${esc(dev.properties?.name||'Device')}</div>
       </div>
-      <button class="sheet-close" onclick="closeSheet()"><i class="ti ti-x"></i></button>
+      <button class="sheet-close" onclick="closeSheet()" aria-label="Close"><i class="ti ti-x"></i></button>
     </div>
     <div class="field">
-      <label class="field-label">Guest name</label>
+      <label class="field-label" for="editName">Guest name</label>
       <input type="text" id="editName" value="${esc(display)}">
     </div>
     <div class="field">
-      <label class="field-label">4-digit PIN</label>
+      <label class="field-label" for="editPin">4-digit PIN</label>
       <div class="pin-row">
         <input type="text" id="editPin" inputmode="numeric" maxlength="4" value="${code.code||''}">
         <button onclick="randomPin('editPin')"><i class="ti ti-dice"></i>Random</button>
@@ -1009,8 +968,8 @@ function openEditSheet(acct, codeId, deviceId) {
     <div class="field">
       <label class="field-label">Check-in → Check-out</label>
       <div class="dates-row">
-        <input type="datetime-local" id="editStart" value="${startVal}">
-        <input type="datetime-local" id="editEnd" value="${endVal}">
+        <input type="datetime-local" aria-label="Check-in" id="editStart" value="${startVal}">
+        <input type="datetime-local" aria-label="Check-out" id="editEnd" value="${endVal}">
       </div>
     </div>
     ${isManaged?`<div class="sync-note">Note: this is an auto-synced ${esc(prefix.trim())} code. Edits may be overwritten by the sync script.</div>`:''}
@@ -1018,7 +977,7 @@ function openEditSheet(acct, codeId, deviceId) {
       <button class="cancel" onclick="closeSheet()">Cancel</button>
       <button class="confirm" onclick="submitEdit(${acct},'${codeId}','${prefix}')"><i class="ti ti-check"></i>Save</button>
     </div>`;
-  document.getElementById('sheetBg').classList.add('open');
+  showSheet();
 }
 
 async function submitEdit(acct, codeId, prefix) {
@@ -1028,6 +987,8 @@ async function submitEdit(acct, codeId, prefix) {
   const end = document.getElementById('editEnd').value;
   if (!name || !pin) return toast('Name and PIN required','error');
   if (!/^\d{4}$/.test(pin)) return toast('PIN must be 4 digits','error');
+  const hadEnd = devices.some(d=>(d._codes||[]).some(c=>c.access_code_id===codeId && c.ends_at));
+  if ((hadEnd || start || end) && !(start && end && new Date(end)>new Date(start))) return toast('Set a check-in and a later check-out','error');
   try {
     const body = { access_code_id: codeId, name: prefix+name, code: pin };
     if (start) body.starts_at = new Date(start).toISOString();
@@ -1043,9 +1004,21 @@ async function submitEdit(acct, codeId, prefix) {
   }
 }
 
+let sheetFrom = null;
+const behindSheet = () => document.querySelectorAll('header, #mainContent, .bottom-nav');
+function showSheet() {
+  sheetFrom = document.activeElement?.getAttribute('onclick');
+  behindSheet().forEach(el=>{ el.inert = true; });
+  document.getElementById('sheetBg').classList.add('open');
+  document.getElementById('sheetContent').focus();
+}
 function closeSheet() {
   document.getElementById('sheetBg').classList.remove('open');
+  behindSheet().forEach(el=>{ el.inert = false; });
+  // The list re-renders while the sheet is open, so find the opening button again by its action.
+  [...document.querySelectorAll('button')].find(b=>sheetFrom && b.getAttribute('onclick')===sheetFrom)?.focus();
 }
+document.addEventListener('keydown', e => { if (e.key==='Escape' && document.getElementById('sheetBg').classList.contains('open')) closeSheet(); });
 
 // ── Shift check-in time (v0.3.1 manual override) ──────────────────────────
 function fmtLocalTime(iso) {
@@ -1074,10 +1047,10 @@ function openShiftSheet(acct, codeId, deviceId) {
     <div class="sheet-handle"></div>
     <div class="sheet-header">
       <div>
-        <div class="sheet-title">Shift check-in</div>
+        <h2 class="sheet-title" id="sheetTitle">Shift check-in</h2>
         <div class="sheet-sub">${esc(display)} · ${esc(dev.properties?.name||'Device')}</div>
       </div>
-      <button class="sheet-close" onclick="closeSheet()"><i class="ti ti-x"></i></button>
+      <button class="sheet-close" onclick="closeSheet()" aria-label="Close"><i class="ti ti-x"></i></button>
     </div>
     ${dryBanner}
     <div class="field">
@@ -1102,7 +1075,7 @@ function openShiftSheet(acct, codeId, deviceId) {
     <div class="sheet-actions">
       <button class="cancel" onclick="closeSheet()">Cancel</button>
     </div>`;
-  document.getElementById('sheetBg').classList.add('open');
+  showSheet();
 }
 
 function submitShiftCustom(acct, codeId) {
@@ -1143,24 +1116,51 @@ async function submitShift(acct, codeId, deltaHours, confirmed) {
   }
 }
 
-async function doLock(acct, deviceId, btn) {
+// Unlocking a real door takes two taps; the question goes away after 5 seconds.
+function tapLock(acct, deviceId, btn, locked) {
+  const asked = askUnlock.id===deviceId && Date.now()-askUnlock.at < 5000;
+  if (locked && asked && Date.now()-askUnlock.at < 500) return; // a double-tap is one tap
+  clearTimeout(askUnlock.timer);
+  if (!locked || asked) { askUnlock.id = null; return doLock(acct, deviceId, btn, !locked); }
+  askUnlock = {id:deviceId, at:Date.now(), timer:setTimeout(()=>{ askUnlock.id = null; if (tab==='locks') renderLocks(); }, 5000)};
+  renderLocks();
+  document.querySelector(`[data-lock="${deviceId}"]`)?.focus();
+}
+
+async function doLock(acct, deviceId, btn, lock) {
+  const dev = devices.find(d=>d.device_id===deviceId), name = deviceName(dev);
+  const read = async () => (await api(acct, '/devices/get?device_id='+deviceId)).device?.properties;
+  lockBusy.add(deviceId);
+  if (tab==='locks') renderLocks();
   try {
-    const orig = btn.innerHTML;
-    btn.innerHTML = '<i class="ti ti-loader-2"></i>';
-    const d = await api(acct, '/devices/get?device_id='+deviceId);
-    const locked = d.device?.properties?.locked;
-    await api(acct, locked?'/locks/unlock_door':'/locks/lock_door', 'POST', {device_id:deviceId});
-    toast(locked?'Unlocked':'Locked','success');
-    addLog((locked?'Unlocked':'Locked')+': '+(d.device?.properties?.name||deviceId),'success');
-    setTimeout(loadCodes, 1500);
+    // The lock may have changed since this page last loaded, so never just flip it.
+    let p = await read();
+    if (p?.locked===lock) toast(name+' was already '+(lock?'locked':'unlocked'));
+    else {
+      await api(acct, lock?'/locks/lock_door':'/locks/unlock_door', 'POST', {device_id:deviceId});
+      // The request being accepted does not mean the bolt moved: wait for the lock to report it.
+      for (let i=0; i<12 && p?.locked!==lock; i++) {
+        await new Promise(r=>setTimeout(r, 1500));
+        p = await read().catch(()=>p);
+      }
+      const done = p?.locked===lock, msg = done ? name+(lock?' locked':' unlocked') : name+' did not confirm. Check the door.';
+      toast(msg, done?'success':'error');
+      addLog(msg, done?'success':'error');
+    }
+    if (p) dev.properties = p;
   } catch(e) {
-    btn.innerHTML = '<i class="ti ti-lock"></i>Locked';
     toast('Failed: '+e.message,'error');
+    addLog(name+' lock change failed: '+e.message,'error');
   }
+  lockBusy.delete(deviceId);
+  if (tab==='locks') renderLocks();
+  loadCodes(); // also drops any older refresh still on its way
 }
 
 async function delCode(acct, codeId) {
-  if (!confirm('Delete this code?')) return;
+  const dev = devices.find(d=>[...(d._codes||[]),...(d._unmanaged||[])].some(c=>c.access_code_id===codeId));
+  const code = dev && [...(dev._codes||[]),...(dev._unmanaged||[])].find(c=>c.access_code_id===codeId);
+  if (!confirm(code ? `Delete ${guestOf(codeDisplayName(code)).name}'s code on ${deviceName(dev)}? The code stops working and this can't be undone.` : "Delete this code? This can't be undone.")) return;
   try {
     await api(acct, '/access_codes/delete', 'POST', {access_code_id:codeId});
     toast('Deleted','success');
@@ -1216,19 +1216,22 @@ async function deleteExpired() {
   await loadCodes();
 }
 
-function copyPin(pin) {
-  if (!pin) return;
-  navigator.clipboard?.writeText(pin).then(()=>toast('PIN copied: '+pin,'success')).catch(()=>toast('PIN: '+pin));
+function copyText(text) {
+  if (!navigator.clipboard) return toast('Copy is not available here','error');
+  navigator.clipboard.writeText(text).then(()=>toast('PIN copied','success')).catch(()=>toast('Could not copy','error'));
 }
 
-function sharePin(name, pin) {
-  if (!pin) return;
-  const text = 'PIN for '+name+': '+pin;
-  if (navigator.share) {
-    navigator.share({ text }).catch(()=>{});
-  } else {
-    copyPin(pin);
-  }
+function copyPin(deviceId, codeId) {
+  const c = findCode(deviceId, codeId);
+  if (c?.code) copyText(c.code);
+}
+
+function sharePin(deviceId, codeId) {
+  const c = findCode(deviceId, codeId);
+  if (!c?.code) return;
+  const text = 'PIN for '+guestOf(codeDisplayName(c)).name+': '+c.code;
+  if (navigator.share) navigator.share({ text }).catch(()=>{});
+  else copyText(c.code);
 }
 
 async function triggerSync() {
@@ -1247,7 +1250,7 @@ async function triggerSync() {
   }
 }
 
-function setSearch(v) { searchQuery = v.trim().toLowerCase(); renderLocks(); }
+function setSearch(v) { searchText = v; searchQuery = v.trim().toLowerCase(); renderLocks(); }
 
 function renderSyncIssues() {
   const issues = syncStatus?.issues || [];
@@ -1260,7 +1263,7 @@ function renderSyncIssues() {
       : esc(i.reason || '');
     return `<div class="legend-row"><span class="code-tag ${i.status==='pending'?'h':'u'}">${label}</span><span style="color:var(--muted)">${esc(i.action)} — ${detail}</span></div>`;
   }).join('');
-  return `<div class="section-title">Sync issues</div><div class="info-card">${rows}</div>`;
+  return `<h2 class="section-title">Sync issues</h2><div class="info-card">${rows}</div>`;
 }
 
 function toast(msg, type='') {
@@ -1272,6 +1275,8 @@ function toast(msg, type='') {
 loadDashboard();
 setInterval(()=>{ if(document.visibilityState==='visible') loadCodes(); }, 60000);
 document.addEventListener('visibilitychange', ()=>{
+  if (document.visibilityState==='hidden') askUnlock.id = null;
+  if (document.visibilityState==='hidden' && revealed.size) { revealed.clear(); render(); }
   if (document.visibilityState==='visible' && stats.last && (Date.now()-stats.last)>30000) loadCodes();
 });
 </script>

@@ -3,7 +3,7 @@ FROM $BUILD_FROM
 
 RUN echo "v-fresh-20260730-airbnb-ext"
 RUN apk add --no-cache python3 py3-pip curl
-RUN pip3 install --no-cache-dir --break-system-packages seam
+RUN pip3 install --no-cache-dir --break-system-packages seam==1.209.0
 COPY run.sh /
 COPY shared_config.py /
 COPY server.py /
