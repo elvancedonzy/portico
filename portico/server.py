@@ -11,7 +11,6 @@ The new endpoint aggregates code data into a HA-friendly JSON shape:
       "locked": true,
       "active_guest": {
         "name": "John Smith",
-        "code": "1234",
         "starts_at": "2026-05-14T16:00:00Z",
         "ends_at": "2026-05-15T14:30:00Z"
       },
@@ -235,7 +234,6 @@ def build_ha_summary():
                 display_name = display_name[3:]
             guest_codes.append({
                 "name": display_name,
-                "code": c.get("code"),
                 "starts_at": c.get("starts_at"),
                 "ends_at": c.get("ends_at"),
                 "starts_dt": starts,
@@ -276,7 +274,6 @@ def build_ha_summary():
                     continue
                 wh_codes.append({
                     "name": nm[3:],
-                    "code": c.get("code"),
                     "starts_at": c.get("starts_at"),
                     "ends_at": c.get("ends_at"),
                     "starts_dt": s,
